@@ -19,6 +19,7 @@ export const templateSchema = z.enum([
 	"rhyhorn",
 	"scizor",
 	"smeargle",
+	"umbreon",
 ]);
 
 export type Template = z.infer<typeof templateSchema>;
@@ -57,4 +58,6 @@ export const templateLayouts = {
 	rhyhorn: oneColumn,
 	scizor: oneColumn,
 	smeargle: oneColumn,
+	// Umbreon puts the header across the page and the sidebar on the right.
+	umbreon: { columns: 2, sidebarSide: "right", headerPlacement: "full-width", atsSafe: false },
 } as const satisfies Record<Template, TemplateLayout>;

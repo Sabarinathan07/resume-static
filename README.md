@@ -3,7 +3,7 @@
 **Live:** https://resume.sabari.dev
 
 A fully static resume builder. People open the page, fill in or upload their resume, see it as HTML in one of
-18 templates, and download it as a PDF. There are no accounts, no backend and no database: the resume is kept
+19 templates, and download it as a PDF. There are no accounts, no backend and no database: the resume is kept
 only in the visitor's browser (localStorage), and the PDF is generated in the browser with WebAssembly.
 
 ## Run locally
@@ -39,7 +39,7 @@ To host your own copy, change the `routes` pattern in `wrangler.jsonc` to your d
   languages, volunteering, publications, interests and references
 - Descriptions as plain text: `- ` starts a bullet, `**bold**` for emphasis
 - JSON tab for full control over every field (custom sections, layout, typography)
-- 18 templates (several marked ATS-friendly), accent color, paper size and text size
+- 19 templates (several marked ATS-friendly), accent color, paper size and text size
 - Upload / save as JSON (this app's format, or a [JSON Resume](https://jsonresume.org) file)
 - Download as PDF (text-based, selectable, ATS-readable) or as a standalone HTML file
 

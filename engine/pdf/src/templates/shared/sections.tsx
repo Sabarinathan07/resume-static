@@ -1537,6 +1537,9 @@ const SkillsSection = ({ sectionId = "skills", sectionData }: ItemSectionProps<S
 	const inlineStyle = useTemplateStyle("inline");
 	const metrics = getTemplateMetrics(data.metadata.page);
 	const skillLevelAfterName = useTemplateFeature("skillLevelAfterName");
+	const keywordChips = useTemplateFeature("skillKeywordChips");
+	const keywordChipsStyle = useTemplateStyle("keywordChips");
+	const keywordChipStyle = useTemplateStyle("keywordChip");
 	const placement = useTemplatePlacement();
 
 	if (items.length === 0) return null;
@@ -1573,7 +1576,15 @@ const SkillsSection = ({ sectionId = "skills", sectionData }: ItemSectionProps<S
 							{skillLevelAfterName && !nameColumnStyle && <LevelDisplay level={item.level} />}
 							<View style={isInlineSkillsItem ? inlineSkillsDetailsStyle : { flexGrow: skills.columns > 1 ? 1 : 0 }}>
 								{hasSplitRowText(item.proficiency) && <Text semanticField="proficiency">{item.proficiency}</Text>}
-								{"keywordLayout" in skills && skills.keywordLayout === "list" ? (
+								{keywordChips && item.keywords.length > 0 ? (
+									<View style={composeStyles(keywordChipsStyle)}>
+										{item.keywords.map((keyword, index) => (
+											<View key={index} style={composeStyles(keywordChipStyle)}>
+												<Small semanticField="keywords">{keyword}</Small>
+											</View>
+										))}
+									</View>
+								) : "keywordLayout" in skills && skills.keywordLayout === "list" ? (
 									item.keywords.map((keyword, index) => (
 										<Small key={index} semanticField="keywords">{`• ${keyword}`}</Small>
 									))

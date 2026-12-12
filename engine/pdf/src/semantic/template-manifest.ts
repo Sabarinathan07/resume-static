@@ -20,6 +20,7 @@ import { porygonSemanticManifest } from "../templates/porygon/semantic";
 import { rhyhornSemanticManifest } from "../templates/rhyhorn/semantic";
 import { scizorSemanticManifest } from "../templates/scizor/semantic";
 import { smeargleSemanticManifest } from "../templates/smeargle/semantic";
+import { umbreonSemanticManifest } from "../templates/umbreon/semantic";
 import { SHARED_BINDING_REGISTRY } from "./binding-inventory";
 import { entryHeaderParts } from "./shared-parts";
 
@@ -158,6 +159,7 @@ const TEMPLATE_SEMANTIC_MANIFESTS = {
 	rhyhorn: rhyhornSemanticManifest,
 	scizor: scizorSemanticManifest,
 	smeargle: smeargleSemanticManifest,
+	umbreon: umbreonSemanticManifest,
 } as const satisfies Readonly<Record<Template, TemplateSemanticManifest>>;
 
 // Every template's entries can be drawn on one line, so the parts of that header belong to all of them.

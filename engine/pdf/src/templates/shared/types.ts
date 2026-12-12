@@ -28,6 +28,8 @@ export type TemplateFeatures = {
 	sectionTimeline?: boolean;
 	stackSidebarItemHeader?: boolean;
 	skillLevelAfterName?: boolean;
+	/** Skill keywords print as small outlined chips instead of a comma list. */
+	skillKeywordChips?: boolean;
 };
 
 export type SectionTimelineStyleSlots = {
@@ -58,6 +60,9 @@ export type TemplateStyleSlots = {
 	richListItemContent?: TemplateStyleSlot;
 	splitRow?: TemplateStyleSlot;
 	alignEnd?: TemplateStyleSlot;
+	/** With the skillKeywordChips feature: the row that wraps the chips, and one chip. */
+	keywordChips?: TemplateStyleSlot;
+	keywordChip?: TemplateStyleSlot;
 	inlineItemHeader?: TemplateStyleSlot;
 	inlineItemHeaderLeading?: TemplateStyleSlot;
 	inlineItemHeaderMiddle?: TemplateStyleSlot;
