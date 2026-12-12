@@ -34,6 +34,8 @@ export type TemplateLayout = {
 	headerPlacement: "full-width" | "main-only" | "sidebar-only";
 	/** One reading order and plain text headings, which applicant tracking systems read cleanly. */
 	atsSafe: boolean;
+	/** Made for a single page: the app always fits the resume onto one page with this template. */
+	onePage?: boolean;
 };
 
 const oneColumn: TemplateLayout = { columns: 1, sidebarSide: null, headerPlacement: "full-width", atsSafe: true };
@@ -59,5 +61,9 @@ export const templateLayouts = {
 	scizor: oneColumn,
 	smeargle: oneColumn,
 	// Umbreon puts the header across the page and the sidebar on the right.
-	umbreon: { columns: 2, sidebarSide: "right", headerPlacement: "full-width", atsSafe: false },
+	umbreon: { columns: 2, sidebarSide: "right", headerPlacement: "full-width", atsSafe: false, onePage: true },
 } as const satisfies Record<Template, TemplateLayout>;
+
+/** Templates made for a single page; the app always fits the resume onto one page with them. */
+export const isOnePageTemplate = (template: Template): boolean =>
+	(templateLayouts[template] as TemplateLayout).onePage === true;

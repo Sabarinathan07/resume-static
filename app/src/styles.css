@@ -333,3 +333,63 @@ textarea:focus {
 		display: none;
 	}
 }
+
+.toggle {
+	display: flex;
+	gap: 10px;
+	align-items: flex-start;
+	background: var(--surface);
+	border: 1px solid var(--line);
+	border-radius: 12px;
+	padding: 10px 12px;
+	margin-bottom: 12px;
+	color: var(--ink-2);
+	cursor: pointer;
+}
+.toggle input {
+	width: auto;
+	margin-top: 3px;
+}
+.toggle strong {
+	color: var(--ink);
+}
+.filters {
+	display: flex;
+	gap: 6px;
+	margin-bottom: 10px;
+}
+.filters button {
+	padding: 4px 10px;
+	font-size: 12px;
+	border-radius: 999px;
+}
+.filters button.on {
+	background: var(--ink);
+	border-color: var(--ink);
+	color: var(--surface);
+}
+.badges {
+	display: flex;
+	gap: 4px;
+}
+.tpl em.one {
+	background: #e8eefc;
+	color: #2f5bd3;
+}
+.fit {
+	align-self: center;
+	font-size: 12px;
+	padding: 3px 10px;
+	border-radius: 999px;
+	background: var(--sunken);
+	color: var(--ink-3);
+	white-space: nowrap;
+}
+.fit.ok {
+	background: #e7f6ec;
+	color: #18733a;
+}
+.fit.bad {
+	background: #fef3f2;
+	color: var(--danger);
+}
