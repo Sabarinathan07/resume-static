@@ -250,6 +250,111 @@ function FieldInput({
 
 type Props = { data: ResumeData; onChange: (data: ResumeData) => void };
 
+// Header links (LinkedIn, GitHub, …) are the resume's custom fields: an icon, the text shown and where it links.
+const LINK_KINDS = [
+	{ icon: "linkedin-logo", label: "LinkedIn", placeholder: "https://linkedin.com/in/username" },
+	{ icon: "github-logo", label: "GitHub", placeholder: "https://github.com/username" },
+	{ icon: "gitlab-logo", label: "GitLab", placeholder: "https://gitlab.com/username" },
+	{ icon: "globe", label: "Portfolio", placeholder: "https://yourname.dev" },
+	{ icon: "link", label: "Other link", placeholder: "https://" },
+] as const;
+
+/** What the header shows for a link: the address without its protocol, "www." or trailing slash. */
+const displayText = (url: string) =>
+	url
+		.trim()
+		.replace(/^https?:\/\//i, "")
+		.replace(/^www\./i, "")
+		.replace(/\/+$/, "");
+
+function LinksEditor({ data, update }: { data: ResumeData; update: (recipe: (draft: ResumeData) => void) => void }) {
+	const fields = data.basics.customFields;
+	const add = (icon: string) =>
+		update((draft) => {
+			draft.basics.customFields.push({ id: crypto.randomUUID(), icon, text: "", link: "" });
+		});
+
+	return (
+		<div className="links">
+			<span className="links-label">Links in the header</span>
+			{fields.map((field, index) => {
+				const kind = LINK_KINDS.find((candidate) => candidate.icon === field.icon) ?? LINK_KINDS[4];
+				// Text the user typed themselves stays; text that only mirrors the address follows it.
+				const textFollowsUrl = !field.text || field.text === displayText(field.link);
+				return (
+					<div key={field.id} className="link-row">
+						<select
+							value={kind.icon}
+							aria-label="Link type"
+							onChange={(event) =>
+								update((draft) => {
+									const target = draft.basics.customFields[index];
+									if (target) target.icon = event.target.value;
+								})
+							}
+						>
+							{LINK_KINDS.map((option) => (
+								<option key={option.icon} value={option.icon}>
+									{option.label}
+								</option>
+							))}
+						</select>
+						<input
+							type="url"
+							aria-label={`${kind.label} URL`}
+							placeholder={kind.placeholder}
+							value={field.link}
+							onChange={(event) =>
+								update((draft) => {
+									const target = draft.basics.customFields[index];
+									if (!target) return;
+									target.link = event.target.value;
+									if (textFollowsUrl) target.text = displayText(event.target.value);
+								})
+							}
+						/>
+						<input
+							aria-label="Text shown"
+							placeholder="Text shown"
+							value={field.text}
+							onChange={(event) =>
+								update((draft) => {
+									const target = draft.basics.customFields[index];
+									if (target) target.text = event.target.value;
+								})
+							}
+						/>
+						<button
+							type="button"
+							className="danger"
+							title="Remove link"
+							onClick={() =>
+								update((draft) => {
+									draft.basics.customFields.splice(index, 1);
+								})
+							}
+						>
+							✕
+						</button>
+					</div>
+				);
+			})}
+			<div className="link-add">
+				{LINK_KINDS.slice(0, 2)
+					.filter((kind) => !fields.some((field) => field.icon === kind.icon))
+					.map((kind) => (
+						<button key={kind.icon} type="button" onClick={() => add(kind.icon)}>
+							+ {kind.label}
+						</button>
+					))}
+				<button type="button" onClick={() => add("link")}>
+					+ Other link
+				</button>
+			</div>
+		</div>
+	);
+}
+
 export function Editor({ data, onChange }: Props) {
 	const update = (recipe: (draft: ResumeData) => void) => {
 		const next = structuredClone(data);
@@ -296,6 +401,7 @@ export function Editor({ data, onChange }: Props) {
 						/>
 					</label>
 				</div>
+				<LinksEditor data={data} update={update} />
 			</details>
 
 			<details open className="card">

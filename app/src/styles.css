@@ -453,3 +453,32 @@ label.checks {
 	text-transform: capitalize;
 	color: var(--ink-2);
 }
+
+.links {
+	margin-top: 12px;
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+}
+.links-label {
+	font-size: 12px;
+	color: var(--ink-3);
+}
+.link-row {
+	display: grid;
+	grid-template-columns: 110px 1fr 0.8fr auto;
+	gap: 6px;
+}
+.link-row button {
+	padding: 2px 8px;
+}
+.link-add {
+	display: flex;
+	gap: 6px;
+}
+.link-add button {
+	border-style: dashed;
+	font-size: 12px;
+	padding: 4px 10px;
+	color: var(--ink-2);
+}

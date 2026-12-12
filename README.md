@@ -37,6 +37,8 @@ To host your own copy, change the `routes` pattern in `wrangler.jsonc` to your d
 
 - Form editor for basics, summary, experience, projects, skills, education, certifications, awards, profiles,
   languages, volunteering, publications, interests and references
+- Header links: LinkedIn, GitHub, GitLab, portfolio or any other link, with its icon; the text shown defaults to
+  the address without `https://`
 - Descriptions as plain text: `- ` starts a bullet, `**bold**` for emphasis
 - JSON tab for full control over every field (custom sections, layout, typography)
 - 19 templates with filters (1 page, ATS-friendly)
