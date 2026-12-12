@@ -1,0 +1,18 @@
+{
+	"name": "resume-static",
+	"version": "0.1.0",
+	"private": true,
+	"type": "module",
+	"license": "MIT",
+	"description": "A fully static resume builder: edit in the browser, preview as HTML, download as PDF. No accounts, no server.",
+	"packageManager": "pnpm@12.23.0",
+	"engines": {
+		"node": ">=22"
+	},
+	"scripts": {
+		"dev": "pnpm --filter app dev",
+		"build": "pnpm --filter app build",
+		"preview": "pnpm --filter app preview",
+		"typecheck": "pnpm --filter app typecheck"
+	}
+}
