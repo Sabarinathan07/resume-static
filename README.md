@@ -1,5 +1,7 @@
 # Resume Static
 
+**Live:** https://resume.sabari.dev
+
 A fully static resume builder. People open the page, fill in or upload their resume, see it as HTML in one of
 18 templates, and download it as a PDF. There are no accounts, no backend and no database: the resume is kept
 only in the visitor's browser (localStorage), and the PDF is generated in the browser with WebAssembly.
@@ -20,8 +22,16 @@ pnpm build      # writes app/dist/: plain static files
 pnpm preview    # serve the build at http://localhost:4173
 ```
 
-Upload `app/dist/` to any static host. For Cloudflare Pages: build command `pnpm build`, output directory
-`app/dist`. No R2, database or Worker code is needed.
+Upload `app/dist/` to any static host. No R2, database or server code is needed.
+
+Live at **https://resume.sabari.dev**, served as Cloudflare Workers static assets (see `wrangler.jsonc`):
+
+```sh
+pnpm deploy     # build + wrangler deploy (set CLOUDFLARE_ACCOUNT_ID if your login has several accounts)
+```
+
+To host your own copy, change the `routes` pattern in `wrangler.jsonc` to your domain (or remove it and set
+`"workers_dev": true`).
 
 ## Features
 

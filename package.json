@@ -13,6 +13,10 @@
 		"dev": "pnpm --filter app dev",
 		"build": "pnpm --filter app build",
 		"preview": "pnpm --filter app preview",
-		"typecheck": "pnpm --filter app typecheck"
+		"typecheck": "pnpm --filter app typecheck",
+		"deploy": "pnpm build && wrangler deploy"
+	},
+	"devDependencies": {
+		"wrangler": "^4.169.1"
 	}
 }
