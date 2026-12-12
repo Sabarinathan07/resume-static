@@ -41,6 +41,8 @@ type UmbreonTemplate = {
 
 const umbreonFeatures = {
 	skillKeywordChips: true,
+	// Narrow sidebar: a title's date or grade goes under it, left-aligned, instead of squeezing against the edge.
+	stackSidebarItemHeader: true,
 } satisfies TemplateFeatures;
 
 export const UmbreonPage = ({ page, pageSize, pageMinHeightStyle, showHeader, pageNumber }: TemplatePageProps) => {
@@ -105,9 +107,11 @@ const useUmbreonTemplate = (): UmbreonTemplate => {
 	const { metadata, r, foreground, background, metrics, base } = useTemplateBase();
 
 	return useMemo(() => {
-		// Black on white: the text color draws every rule, accent and icon.
+		// Black on white: the text color draws every rule, accent and icon. Dates, places and labels are a soft gray.
 		const rule = getPrimaryTint(foreground, 0.2);
-		const chipFill = getPrimaryTint(foreground, 0.03);
+		const chipBorder = getPrimaryTint(foreground, 0.28);
+		const muted = getPrimaryTint(foreground, 0.6);
+		const { fontSize } = metadata.typography.body;
 		const colors: TemplateColorRoles = { foreground, background, primary: foreground };
 
 		const styles = StyleSheet.create({
@@ -137,8 +141,9 @@ const useUmbreonTemplate = (): UmbreonTemplate => {
 				rowGap: metrics.gapY(0.4),
 			},
 			headerName: {
-				fontSize: metadata.typography.heading.fontSize * 1.75,
+				fontSize: metadata.typography.heading.fontSize * 2.1,
 				fontWeight: "bold",
+				letterSpacing: -0.5,
 				lineHeight: headerNameLineHeight,
 			},
 			headerContactList: {
@@ -166,15 +171,29 @@ const useUmbreonTemplate = (): UmbreonTemplate => {
 			},
 			sectionHeading: {
 				textTransform: "uppercase",
-				letterSpacing: 1,
+				letterSpacing: 1.2,
 				fontWeight: "bold",
 				color: foreground,
-				paddingBottom: metrics.gapY(0.2),
+				paddingBottom: metrics.gapY(0.3),
+				marginBottom: metrics.gapY(0.25),
 				borderBottomWidth: 1.25,
 				borderBottomColor: foreground,
 			},
 			item: {
-				rowGap: metrics.gapY(0.125),
+				rowGap: metrics.gapY(0.15),
+			},
+			// Dates and locations at the end of a row (or under a title in the sidebar).
+			alignEnd: {
+				...base.alignEnd,
+				color: muted,
+				fontSize: fontSize * 0.92,
+			},
+			skillName: {
+				textTransform: "uppercase",
+				fontWeight: "normal",
+				letterSpacing: 0.8,
+				fontSize: fontSize * 0.85,
+				color: foreground,
 			},
 			levelContainer: {
 				width: "100%",
@@ -188,16 +207,17 @@ const useUmbreonTemplate = (): UmbreonTemplate => {
 			keywordChips: {
 				flexDirection: r.row,
 				flexWrap: "wrap",
-				gap: metrics.gapX(1 / 4),
-				marginTop: metrics.gapY(0.1),
+				gap: 3,
+				marginTop: metrics.gapY(0.2),
+				marginBottom: metrics.gapY(0.2),
 			},
 			keywordChip: {
 				borderWidth: 0.75,
-				borderColor: rule,
+				borderColor: chipBorder,
 				borderRadius: 3,
-				backgroundColor: chipFill,
-				paddingHorizontal: 4,
-				paddingVertical: 1.5,
+				backgroundColor: background,
+				paddingHorizontal: 4.5,
+				paddingVertical: 2,
 			},
 		});
 

@@ -393,3 +393,63 @@ textarea:focus {
 	background: #fef3f2;
 	color: var(--danger);
 }
+
+.grid.three {
+	grid-template-columns: repeat(3, 1fr);
+}
+.checks {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px 16px;
+	margin-top: 10px;
+	color: var(--ink-2);
+	font-size: 13px;
+}
+.checks label,
+label.checks {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+}
+.checks input {
+	width: auto;
+}
+.hint {
+	margin: 0 0 8px;
+	color: var(--ink-3);
+	font-size: 12px;
+}
+.section-column h4 {
+	margin: 10px 0 6px;
+	font-size: 12px;
+	color: var(--ink-3);
+	text-transform: uppercase;
+	letter-spacing: 0.5px;
+}
+.section-row {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	padding: 4px 0;
+	border-bottom: 1px solid var(--sunken);
+}
+.section-row span {
+	flex: 1;
+}
+.section-row button {
+	padding: 2px 8px;
+	font-size: 12px;
+}
+.section-row select {
+	width: auto;
+	padding: 3px 6px;
+	font-size: 12px;
+}
+.muted-text {
+	color: var(--ink-3);
+}
+.current-template {
+	font-weight: 400;
+	text-transform: capitalize;
+	color: var(--ink-2);
+}

@@ -15,7 +15,8 @@
 		"@reactive-resume/schema": "workspace:*",
 		"@reactive-resume/utils": "workspace:*",
 		"react": "19.3.1",
-		"react-dom": "19.3.1"
+		"react-dom": "19.3.1",
+		"@reactive-resume/fonts": "workspace:*"
 	},
 	"devDependencies": {
 		"@types/react": "^19.3.3",

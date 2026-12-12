@@ -39,7 +39,10 @@ To host your own copy, change the `routes` pattern in `wrangler.jsonc` to your d
   languages, volunteering, publications, interests and references
 - Descriptions as plain text: `- ` starts a bullet, `**bold**` for emphasis
 - JSON tab for full control over every field (custom sections, layout, typography)
-- 19 templates with filters (1 page, ATS-friendly), accent color, paper size and text size
+- 19 templates with filters (1 page, ATS-friendly)
+- Design tab: any Google font for body and headings, sizes, line height, bold weight, text/accent/background
+  colors, margins and spacing, sidebar width, date format, entry header layout, icons, and which column each
+  section goes in (and its order)
 - **Fit to one page**: shrinks text, line spacing, margins and gaps (never below 7.5 pt) until the PDF is exactly
   one page; if it still doesn't fit, no PDF is made and you're told to shorten it. Always on for one-page
   templates (Umbreon). Your own sizes stay as you set them; only the output is fitted.

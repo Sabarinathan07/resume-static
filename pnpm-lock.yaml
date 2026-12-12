@@ -191,6 +191,9 @@ importers:
 
   app:
     dependencies:
+      '@reactive-resume/fonts':
+        specifier: workspace:*
+        version: link:../engine/fonts
       '@reactive-resume/import':
         specifier: workspace:*
         version: link:../engine/import

@@ -1540,6 +1540,7 @@ const SkillsSection = ({ sectionId = "skills", sectionData }: ItemSectionProps<S
 	const keywordChips = useTemplateFeature("skillKeywordChips");
 	const keywordChipsStyle = useTemplateStyle("keywordChips");
 	const keywordChipStyle = useTemplateStyle("keywordChip");
+	const skillNameStyle = useTemplateStyle("skillName");
 	const placement = useTemplatePlacement();
 
 	if (items.length === 0) return null;
@@ -1555,7 +1556,10 @@ const SkillsSection = ({ sectionId = "skills", sectionData }: ItemSectionProps<S
 						<SectionItemHeader>
 							<View style={composeStyles(inlineStyle)}>
 								<Icon name={item.icon as IconName} />
-								<Bold semanticField="name" style={composeStyles(isInlineSkillsItem ? { flexShrink: 1 } : { flex: 1 })}>
+								<Bold
+									semanticField="name"
+									style={composeStyles(skillNameStyle, isInlineSkillsItem ? { flexShrink: 1 } : { flex: 1 })}
+								>
 									{item.name}
 								</Bold>
 							</View>

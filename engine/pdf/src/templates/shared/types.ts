@@ -63,6 +63,8 @@ export type TemplateStyleSlots = {
 	/** With the skillKeywordChips feature: the row that wraps the chips, and one chip. */
 	keywordChips?: TemplateStyleSlot;
 	keywordChip?: TemplateStyleSlot;
+	/** A skill's name (the group label above its keywords); templates can draw it as a small caps label. */
+	skillName?: TemplateStyleSlot;
 	inlineItemHeader?: TemplateStyleSlot;
 	inlineItemHeaderLeading?: TemplateStyleSlot;
 	inlineItemHeaderMiddle?: TemplateStyleSlot;

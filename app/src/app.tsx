@@ -3,6 +3,7 @@ import type { Template } from "@reactive-resume/schema/templates";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { sampleResumeData } from "@reactive-resume/schema/resume/sample";
 import { isOnePageTemplate, templateLayouts, templateSchema } from "@reactive-resume/schema/templates";
+import { DesignPanel } from "./design";
 import { Editor } from "./editor";
 import type { OnePageFit } from "./resume";
 import {
@@ -30,18 +31,6 @@ type Fit = { source: ResumeData; result: OnePageFit };
 
 const TEMPLATES = templateSchema.options;
 
-const toHex = (rgba: string) => {
-	const match = /rgba?\((\d+),\s*(\d+),\s*(\d+)/.exec(rgba);
-	if (!match) return "#000000";
-	return `#${match
-		.slice(1, 4)
-		.map((part) => Number(part).toString(16).padStart(2, "0"))
-		.join("")}`;
-};
-const toRgba = (hex: string) => {
-	const value = Number.parseInt(hex.slice(1), 16);
-	return `rgba(${(value >> 16) & 255}, ${(value >> 8) & 255}, ${value & 255}, 1)`;
-};
 
 export function App() {
 	const [data, setData] = useState<ResumeData>(() => loadSaved() ?? structuredClone(sampleResumeData));
@@ -228,7 +217,7 @@ export function App() {
 					<nav className="tabs">
 						{(["edit", "design", "json"] as const).map((name) => (
 							<button key={name} type="button" className={panel === name ? "on" : ""} onClick={() => setPanel(name)}>
-								{name === "edit" ? "Content" : name === "design" ? "Template" : "JSON"}
+								{name === "edit" ? "Content" : name === "design" ? "Design" : "JSON"}
 							</button>
 						))}
 					</nav>
@@ -256,55 +245,6 @@ export function App() {
 
 					{panel === "design" && (
 						<div className="design">
-							<div className="row">
-								<label className="field">
-									<span>Accent color</span>
-									<input
-										type="color"
-										value={toHex(data.metadata.design.colors.primary)}
-										onChange={(event) =>
-											setData((current) => {
-												const next = structuredClone(current);
-												next.metadata.design.colors.primary = toRgba(event.target.value);
-												return next;
-											})
-										}
-									/>
-								</label>
-								<label className="field">
-									<span>Paper</span>
-									<select
-										value={data.metadata.page.format}
-										onChange={(event) =>
-											setData((current) => {
-												const next = structuredClone(current);
-												next.metadata.page.format = event.target.value as "a4" | "letter";
-												return next;
-											})
-										}
-									>
-										<option value="a4">A4</option>
-										<option value="letter">US Letter</option>
-									</select>
-								</label>
-								<label className="field">
-									<span>Body text size</span>
-									<input
-										type="number"
-										min={7}
-										max={14}
-										step={0.5}
-										value={data.metadata.typography.body.fontSize}
-										onChange={(event) =>
-											setData((current) => {
-												const next = structuredClone(current);
-												next.metadata.typography.body.fontSize = Number(event.target.value) || 10;
-												return next;
-											})
-										}
-									/>
-								</label>
-							</div>
 							<label className="toggle">
 								<input
 									type="checkbox"
@@ -319,6 +259,10 @@ export function App() {
 										: ` — shrinks text, spacing and margins (never below ${MIN_BODY_SIZE} pt) until the PDF is exactly one page.`}
 								</span>
 							</label>
+							<details className="card">
+								<summary>
+									Template: <span className="current-template">{data.metadata.template}</span>
+								</summary>
 							<div className="filters" role="group" aria-label="Filter templates">
 								{(
 									[
@@ -361,6 +305,17 @@ export function App() {
 									</button>
 								))}
 							</div>
+							</details>
+							<DesignPanel
+								data={data}
+								onChange={(recipe) =>
+									setData((current) => {
+										const next = structuredClone(current);
+										recipe(next);
+										return next;
+									})
+								}
+							/>
 						</div>
 					)}
 
