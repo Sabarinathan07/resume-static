@@ -2,7 +2,7 @@
 
 **Live:** https://resume.sabari.dev
 
-A fully static resume builder. People open the page, fill in or upload their resume, see it as HTML in one of
+A fully static resume builder. People open this page, fill in or upload their resume, see it as HTML in one of
 19 templates, and download it as a PDF. There are no accounts, no backend and no database: the resume is kept
 only in the visitor's browser (localStorage), and the PDF is generated in the browser with WebAssembly.
 
